@@ -1,7 +1,8 @@
-"""FastAPI backend serving VeriGraph API and interactive web workspace."""
+"""FastAPI backend serving EvidraGraph API and interactive web workspace."""
 
 from __future__ import annotations
 
+import shutil
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -10,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.config import DEFAULT_DB_PATH, STATIC_DIR
+from src.config import BUNDLED_DB_PATH, DEFAULT_DB_PATH, STATIC_DIR
 from src.db import RelateManager
 from src.graphrag import answer_question
 from src.ingest import ingest_paper
@@ -26,21 +27,33 @@ from src.queries import (
 from src.seed_data import build_seed_database
 
 
+def _ensure_db(app_instance: FastAPI) -> RelateManager:
+    """Lazily initialize the RelateManager (supporting both local disk and Vercel /tmp)."""
+    if not hasattr(app_instance.state, "db") or app_instance.state.db is None:
+        if not DEFAULT_DB_PATH.exists():
+            if BUNDLED_DB_PATH.exists() and DEFAULT_DB_PATH != BUNDLED_DB_PATH:
+                DEFAULT_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(BUNDLED_DB_PATH, DEFAULT_DB_PATH)
+            else:
+                build_seed_database(DEFAULT_DB_PATH, reset=False)
+        mgr = RelateManager(DEFAULT_DB_PATH)
+        mgr.ensure_schema()
+        app_instance.state.db = mgr
+    return app_instance.state.db
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if not DEFAULT_DB_PATH.exists():
-        build_seed_database(DEFAULT_DB_PATH, reset=False)
-    mgr = RelateManager(DEFAULT_DB_PATH)
-    mgr.ensure_schema()
-    app.state.db = mgr
+    mgr = _ensure_db(app)
     try:
         yield
     finally:
         mgr.close()
+        app.state.db = None
 
 
 app = FastAPI(
-    title="VeriGraph — Evidence-First Research Intelligence on Relate",
+    title="EvidraGraph — Evidence-First Research Intelligence on Relate",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -50,7 +63,7 @@ if STATIC_DIR.exists():
 
 
 def _mgr(request: Request) -> RelateManager:
-    return request.app.state.db
+    return _ensure_db(request.app)
 
 
 class CypherRequest(BaseModel):

@@ -1,4 +1,4 @@
-# VeriGraph
+# EvidraGraph
 
 Evidence-first multidisciplinary research intelligence and contradiction graph powered by **Relate by Neo4j**.
 
@@ -6,7 +6,7 @@ Evidence-first multidisciplinary research intelligence and contradiction graph p
 
 Researchers, economists, and policy analysts spend weeks manually cross-checking PDFs to understand *which empirical claims agree or contradict*, *which identification methods and datasets produced those results*, and *where untested research gaps exist*. Standard vector-only RAG pipelines retrieve isolated text snippets and drop methodological lineage.
 
-**VeriGraph** models research papers as a connected, evidence-first knowledge graph (starting with an Economics corpus covering Minimum Wage, Generative AI & Labor Productivity, and Carbon Pricing, and extensible to any discipline via PDF/text upload). Every claim links directly to its source paper, empirical method, dataset, topic, page-level verbatim quote, and cross-paper `SUPPORTS` / `CONTRADICTS` edges.
+**EvidraGraph** models research papers as a connected, evidence-first knowledge graph (starting with an Economics corpus covering Minimum Wage, Generative AI & Labor Productivity, and Carbon Pricing, and extensible to any discipline via PDF/text upload). Every claim links directly to its source paper, empirical method, dataset, topic, page-level verbatim quote, and cross-paper `SUPPORTS` / `CONTRADICTS` edges.
 
 ## How it uses Relate
 
@@ -37,8 +37,8 @@ Researchers, economists, and policy analysts spend weeks manually cross-checking
 
 ### 1. Clone and install
 ```bash
-git clone https://github.com/akunji805-stack/verigraph-relate.git
-cd verigraph-relate
+git clone https://github.com/akunji805-stack/evidragraph-relate.git
+cd evidragraph-relate
 python -m venv .venv
 ```
 
@@ -70,7 +70,7 @@ Everything works immediately with **no API keys required**:
 - **Relate Cypher Lab:** Run live openCypher queries directly against `data/research_graph.rl`.
 
 ### 3. Optional: Bring Your Own Key (BYOK) for LLM Synthesis & PDF Extraction
-VeriGraph supports judge-supplied API keys for **Google Gemini** (`gemini-2.5-flash`, default) or **OpenAI** (`gpt-4o-mini`).
+EvidraGraph supports judge-supplied API keys for **Google Gemini** (`gemini-2.5-flash`, default) or **OpenAI** (`gpt-4o-mini`).
 - **In the UI:** Click **🔑 Key: Zero-Key Mode** in the top-right header and paste your Gemini or OpenAI key (stored only in your browser tab's `sessionStorage`).
 - **Or via environment variables:** Copy `.env.example` to `.env` and set `LLM_PROVIDER` plus `GEMINI_API_KEY` or `OPENAI_API_KEY`. Never commit `.env` or real API keys.
 

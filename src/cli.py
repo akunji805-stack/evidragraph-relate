@@ -1,4 +1,4 @@
-"""Command-line interface to inspect and query VeriGraph's persistent Relate store."""
+"""Command-line interface to inspect and query EvidraGraph's persistent Relate store."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from src.seed_data import build_seed_database
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="verigraph",
-        description="VeriGraph CLI — Inspect & query the persistent Relate research graph",
+        prog="evidragraph",
+        description="EvidraGraph CLI — Inspect & query the persistent Relate research graph",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

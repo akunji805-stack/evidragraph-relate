@@ -1,4 +1,4 @@
-"""End-to-end tests for VeriGraph on embedded Relate (.rl)."""
+"""End-to-end tests for EvidraGraph on embedded Relate (.rl)."""
 
 from __future__ import annotations
 

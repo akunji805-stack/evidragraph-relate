@@ -1,4 +1,4 @@
-"""Populate and persist the VeriGraph Relate database from seed_papers.json."""
+"""Populate and persist the EvidraGraph Relate database from seed_papers.json."""
 
 from __future__ import annotations
 

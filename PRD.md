@@ -1,4 +1,4 @@
-# VeriGraph — Product Requirements Document (PRD)
+# EvidraGraph — Product Requirements Document (PRD)
 
 **Tagline:** Evidence-First Multidisciplinary Research Intelligence & Contradiction Graph, powered by **Relate by Neo4j**.  
 **Initial Domain:** Economics (Minimum Wage, AI & Labor Productivity, Carbon Pricing & Monetary Policy) — extensible to any academic discipline.  
@@ -13,7 +13,7 @@ Researchers, economists, and policy analysts spend weeks reading dozens of PDFs 
 Standard LLM chatbots and vector-only RAG systems retrieve isolated text chunks—losing **methodological context**, **cross-paper contradictions**, and **verifiable claim-to-quote provenance**.
 
 ### The Solution
-**VeriGraph** embeds **Relate by Neo4j** as a portable, single-file property graph (`data/research_graph.rl`) inside a lightweight web & CLI research platform. Every paper is decomposed into **Claims**, **Evidence Quotes (with page numbers)**, **Econometric/Research Methods**, **Datasets**, and **Topics**, connected via typed relationships (`STATES`, `EVIDENCED_BY`, `SUPPORTS`, `CONTRADICTS`, `USES_METHOD`, `USES_DATASET`, `CITES`).
+**EvidraGraph** embeds **Relate by Neo4j** as a portable, single-file property graph (`data/research_graph.rl`) inside a lightweight web & CLI research platform. Every paper is decomposed into **Claims**, **Evidence Quotes (with page numbers)**, **Econometric/Research Methods**, **Datasets**, and **Topics**, connected via typed relationships (`STATES`, `EVIDENCED_BY`, `SUPPORTS`, `CONTRADICTS`, `USES_METHOD`, `USES_DATASET`, `CITES`).
 
 Judges and researchers can:
 1. Explore and query the pre-built **persistent Economics Relate store** immediately with **zero API keys**.

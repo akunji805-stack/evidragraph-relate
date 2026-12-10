@@ -204,7 +204,7 @@ def _call_openai(prompt: str, api_key: str, model: str) -> str:
             {
                 "role": "system",
                 "content": (
-                    "You are VeriGraph, an Evidence-First academic research assistant. "
+                    "You are EvidraGraph, an Evidence-First academic research assistant. "
                     "Answer ONLY using the provided Relate Knowledge Graph claims, quotes, methods, and contradictions. "
                     "Cite every factual statement with [FirstAuthor (Year), p. Page]. Explicitly highlight contradictions and methodological differences."
                 ),

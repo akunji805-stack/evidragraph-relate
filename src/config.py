@@ -1,4 +1,4 @@
-"""Application configuration for VeriGraph."""
+"""Application configuration for EvidraGraph."""
 
 from __future__ import annotations
 
@@ -7,7 +7,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-DEFAULT_DB_PATH = Path(os.getenv("VERIGRAPH_DB_PATH", str(DATA_DIR / "research_graph.rl")))
+BUNDLED_DB_PATH = DATA_DIR / "research_graph.rl"
+
+if os.getenv("VERCEL") == "1" and not os.getenv("EVIDRAGRAPH_DB_PATH"):
+    DEFAULT_DB_PATH = Path("/tmp/research_graph.rl")
+else:
+    DEFAULT_DB_PATH = Path(os.getenv("EVIDRAGRAPH_DB_PATH", str(BUNDLED_DB_PATH)))
+
 SEED_PAPERS_PATH = DATA_DIR / "seed_papers.json"
 STATIC_DIR = BASE_DIR / "static"
 
