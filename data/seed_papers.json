@@ -1,0 +1,457 @@
+{
+  "papers": [
+    {
+      "id": "card_krueger_1994",
+      "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania",
+      "authors": "David Card, Alan B. Krueger",
+      "year": 1994,
+      "venue": "American Economic Review",
+      "domain": "Economics",
+      "doi": "10.1257/aer.84.4.772",
+      "abstract": "Evaluates the 1992 increase in New Jersey's minimum wage from $4.25 to $5.05 per hour using a survey of 410 fast-food restaurants in New Jersey and eastern Pennsylvania.",
+      "methods": [
+        {"id": "method_did", "name": "Difference-in-Differences", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_nj_pa_survey", "name": "NJ/PA Fast-Food Telephone Survey", "coverage": "410 restaurants (NJ & PA)", "period": "1992"}
+      ],
+      "cites": [],
+      "claims": [
+        {
+          "id": "claim_ck94_emp",
+          "statement": "Raising the New Jersey minimum wage from $4.25 to $5.05 did not reduce fast-food employment relative to Pennsylvania.",
+          "polarity": "positive_or_null",
+          "effect_direction": "no_disemployment",
+          "confidence": 0.88,
+          "topics": [
+            {"id": "topic_min_wage", "name": "Minimum Wage", "subfield": "Labor Economics"},
+            {"id": "topic_employment", "name": "Labor Employment", "subfield": "Labor Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_ck94_1",
+              "quote": "Contrary to the central prediction of the textbook model of the minimum wage, we find no evidence that the rise in New Jersey's minimum wage reduced employment at fast-food restaurants in the state.",
+              "page": 772,
+              "section": "Introduction",
+              "metric_summary": "+2.76 FTE jobs in NJ vs PA (p < 0.05 in full sample)"
+            },
+            {
+              "id": "ev_ck94_2",
+              "quote": "Prices of fast-food meals increased in New Jersey relative to Pennsylvania, suggesting that much of the burden of the minimum-wage rise was passed on to consumers.",
+              "page": 788,
+              "section": "Price Effects",
+              "metric_summary": "~4% relative meal price increase in NJ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neumark_wascher_2000",
+      "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania: Comment",
+      "authors": "David Neumark, William Wascher",
+      "year": 2000,
+      "venue": "American Economic Review",
+      "domain": "Economics",
+      "doi": "10.1257/aer.90.5.1362",
+      "abstract": "Re-evaluates the 1992 New Jersey minimum wage increase using administrative payroll records from fast-food chains rather than telephone survey responses.",
+      "methods": [
+        {"id": "method_did", "name": "Difference-in-Differences", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_nj_pa_payroll", "name": "NJ/PA Fast-Food Payroll Records", "coverage": "235 restaurants (payroll data)", "period": "1992"}
+      ],
+      "cites": ["card_krueger_1994"],
+      "claims": [
+        {
+          "id": "claim_nw00_emp",
+          "statement": "Administrative payroll records show New Jersey's minimum wage increase led to a 4% decline in fast-food employment relative to Pennsylvania.",
+          "polarity": "negative",
+          "effect_direction": "disemployment",
+          "confidence": 0.78,
+          "topics": [
+            {"id": "topic_min_wage", "name": "Minimum Wage", "subfield": "Labor Economics"},
+            {"id": "topic_employment", "name": "Labor Employment", "subfield": "Labor Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_nw00_1",
+              "quote": "Payroll data indicate that the increase in New Jersey's minimum wage led to a 3.9 to 4.0 percent decrease in fast-food employment in New Jersey relative to Pennsylvania.",
+              "page": 1363,
+              "section": "Empirical Results",
+              "metric_summary": "-4.0% relative employment change using payroll hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cengiz_et_al_2019",
+      "title": "The Effect of Minimum Wages on Low-Wage Jobs",
+      "authors": "Doruk Cengiz, Arindrajit Dube, Attila Lindner, Ben Zipperer",
+      "year": 2019,
+      "venue": "Quarterly Journal of Economics",
+      "domain": "Economics",
+      "doi": "10.1093/qje/qjz014",
+      "abstract": "Estimates employment effects across 138 prominent state-level minimum wage changes in the US between 1979 and 2016 using a bunching estimator across the wage distribution.",
+      "methods": [
+        {"id": "method_event_study", "name": "Event Study & Bunching", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_cps_org", "name": "CPS Outgoing Rotation Groups", "coverage": "138 US state minimum wage changes", "period": "1979-2016"}
+      ],
+      "cites": ["card_krueger_1994", "neumark_wascher_2000"],
+      "claims": [
+        {
+          "id": "claim_cdlz19_emp",
+          "statement": "Across 138 state minimum wage increases, total low-wage employment remained essentially unchanged over a five-year horizon.",
+          "polarity": "positive_or_null",
+          "effect_direction": "no_disemployment",
+          "confidence": 0.92,
+          "topics": [
+            {"id": "topic_min_wage", "name": "Minimum Wage", "subfield": "Labor Economics"},
+            {"id": "topic_employment", "name": "Labor Employment", "subfield": "Labor Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_cdlz19_1",
+              "quote": "The overall number of low-wage jobs remained essentially unchanged over the five years following the increase, as missing jobs just below the new minimum were offset by excess jobs at and just above it.",
+              "page": 1405,
+              "section": "Abstract & Main Results",
+              "metric_summary": "Employment elasticity w.r.t. own wage = +0.024 (SE 0.11)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harasztosi_lindner_2019",
+      "title": "Who Pays for the Minimum Wage?",
+      "authors": "Peter Harasztosi, Attila Lindner",
+      "year": 2019,
+      "venue": "American Economic Review",
+      "domain": "Economics",
+      "doi": "10.1257/aer.20171445",
+      "abstract": "Examines a large, persistent 60% minimum wage hike in Hungary using linked employer-employee administrative data to measure employment, profit, and price pass-through responses.",
+      "methods": [
+        {"id": "method_did", "name": "Difference-in-Differences", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_hungary_admin", "name": "Hungarian Firm-Level Admin Panel", "coverage": "All double-entry bookkeeping firms in Hungary", "period": "1997-2004"}
+      ],
+      "cites": ["card_krueger_1994"],
+      "claims": [
+        {
+          "id": "claim_hl19_passthrough",
+          "statement": "Even a large 60% minimum wage hike had modest negative employment effects because 75% of the cost was passed through to consumers via higher prices.",
+          "polarity": "mixed",
+          "effect_direction": "price_passthrough",
+          "confidence": 0.89,
+          "topics": [
+            {"id": "topic_min_wage", "name": "Minimum Wage", "subfield": "Labor Economics"},
+            {"id": "topic_inflation", "name": "Prices & Inflation", "subfield": "Macroeconomics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_hl19_1",
+              "quote": "Employment fell only slightly despite a large wage increase, while consumers paid about 75 percent of the cost through higher output prices and firm owners absorbed 25 percent.",
+              "page": 2693,
+              "section": "Conclusion & Welfare Incidence",
+              "metric_summary": "Employment elasticity -0.07; 75% consumer price pass-through"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brynjolfsson_et_al_2025",
+      "title": "Generative AI at Work",
+      "authors": "Erik Brynjolfsson, Danielle Li, Lindsey R. Raymond",
+      "year": 2025,
+      "venue": "Quarterly Journal of Economics",
+      "domain": "Economics",
+      "doi": "10.1093/qje/qjae044",
+      "abstract": "Studies the staggered rollout of a generative AI conversational assistant across 5,172 customer support agents at a Fortune 500 enterprise software firm.",
+      "methods": [
+        {"id": "method_did", "name": "Difference-in-Differences", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_f500_support", "name": "Fortune 500 Customer Support Telemetry", "coverage": "5,172 agents, >3M chats", "period": "2020-2021"}
+      ],
+      "cites": [],
+      "claims": [
+        {
+          "id": "claim_blr25_prod",
+          "statement": "Deploying a generative AI assistant increased worker productivity by 15% on average, with novice and lower-skilled workers gaining up to 30%.",
+          "polarity": "positive",
+          "effect_direction": "productivity_gain",
+          "confidence": 0.93,
+          "topics": [
+            {"id": "topic_ai_prod", "name": "Generative AI Productivity", "subfield": "Labor & Innovation Economics"},
+            {"id": "topic_employment", "name": "Labor Employment", "subfield": "Labor Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_blr25_1",
+              "quote": "Access to the AI assistant increases productivity, as measured by issues resolved per hour, by 15% on average, with the greatest impact on novice and low-skilled workers.",
+              "page": 890,
+              "section": "Main Treatment Effects",
+              "metric_summary": "+15% resolutions/hour average; +30% for bottom-quintile tenure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noy_zhang_2023",
+      "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence",
+      "authors": "Shakked Noy, Whitney Zhang",
+      "year": 2023,
+      "venue": "Science",
+      "domain": "Economics",
+      "doi": "10.1126/science.adh2586",
+      "abstract": "Conducts a pre-registered randomized controlled trial with 453 college-educated professionals performing occupation-specific writing tasks with or without ChatGPT.",
+      "methods": [
+        {"id": "method_rct", "name": "Randomized Controlled Trial (RCT)", "category": "Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_writing_rct", "name": "Professional Writing RCT Panel", "coverage": "453 professionals", "period": "2023"}
+      ],
+      "cites": ["brynjolfsson_et_al_2025"],
+      "claims": [
+        {
+          "id": "claim_nz23_prod",
+          "statement": "ChatGPT substantially raised productivity on professional writing tasks, cutting completion time by 40% and lifting output quality by 18%.",
+          "polarity": "positive",
+          "effect_direction": "productivity_gain",
+          "confidence": 0.91,
+          "topics": [
+            {"id": "topic_ai_prod", "name": "Generative AI Productivity", "subfield": "Labor & Innovation Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_nz23_1",
+              "quote": "Average time taken decreased by 40% and output quality rose by 18%, while inequality between workers decreased because lower-ability participants gained the most.",
+              "page": 187,
+              "section": "Experimental Findings",
+              "metric_summary": "-40% completion time, +18% quality rating (p < 0.001)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dellacqua_et_al_2023",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of AI on Knowledge Worker Productivity and Quality",
+      "authors": "Fabrizio Dell'Acqua, Edward McFowland III, Ethan R. Mollick, Hila Lifshitz-Assaf, Karim R. Lakhani",
+      "year": 2023,
+      "venue": "Harvard Business School Working Paper",
+      "domain": "Economics",
+      "doi": "10.2139/ssrn.4573321",
+      "abstract": "Tests GPT-4 in a randomized field experiment with 758 management consultants across tasks designed to lie either inside or outside the model's capability frontier.",
+      "methods": [
+        {"id": "method_rct", "name": "Randomized Controlled Trial (RCT)", "category": "Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_bcg_rct", "name": "BCG Consultant Field Experiment", "coverage": "758 management consultants", "period": "2023"}
+      ],
+      "cites": ["noy_zhang_2023", "brynjolfsson_et_al_2025"],
+      "claims": [
+        {
+          "id": "claim_da23_frontier",
+          "statement": "Generative AI improves quality by 40% inside its capability frontier, but reduces correct solutions by 19 percentage points on tasks outside the frontier.",
+          "polarity": "mixed",
+          "effect_direction": "frontier_dependent",
+          "confidence": 0.90,
+          "topics": [
+            {"id": "topic_ai_prod", "name": "Generative AI Productivity", "subfield": "Labor & Innovation Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_da23_1",
+              "quote": "For tasks inside the frontier, consultants using AI produced 40% higher quality results; for tasks outside the frontier, consultants using AI were 19 percentage points less likely to produce correct solutions compared to those without AI.",
+              "page": 3,
+              "section": "Executive Summary",
+              "metric_summary": "+40% quality inside frontier; -19 pp accuracy outside frontier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acemoglu_2025",
+      "title": "The Simple Macroeconomics of AI",
+      "authors": "Daron Acemoglu",
+      "year": 2025,
+      "venue": "Economic Policy",
+      "domain": "Economics",
+      "doi": "10.1093/epolic/eiae042",
+      "abstract": "Develops a task-based macroeconomic framework to bound aggregate productivity and wage impacts of generative AI over a 10-year horizon.",
+      "methods": [
+        {"id": "method_structural", "name": "Structural Task-Based Model", "category": "Macroeconomic Theory & Calibration"}
+      ],
+      "datasets": [
+        {"id": "ds_onet_bea", "name": "O*NET Task Exposure & BEA Accounts", "coverage": "US aggregate economy", "period": "2023-2033 projection"}
+      ],
+      "cites": ["brynjolfsson_et_al_2025", "noy_zhang_2023"],
+      "claims": [
+        {
+          "id": "claim_ac25_macro",
+          "statement": "Aggregate US total factor productivity gains from AI over the next decade will likely be modest, around 0.53% to 0.66% cumulatively, far below micro-study extrapolations.",
+          "polarity": "cautious",
+          "effect_direction": "modest_macro_gain",
+          "confidence": 0.84,
+          "topics": [
+            {"id": "topic_ai_prod", "name": "Generative AI Productivity", "subfield": "Labor & Innovation Economics"},
+            {"id": "topic_macro_growth", "name": "Macroeconomic Growth", "subfield": "Macroeconomics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_ac25_1",
+              "quote": "Combining task exposure shares with cost-saving estimates yields an aggregate TFP increase of no more than 0.66% over 10 years, or roughly 0.06% per year, once hard-to-learn tasks are accounted for.",
+              "page": 18,
+              "section": "Quantitative Calibration",
+              "metric_summary": "<= 0.66% 10-year cumulative TFP gain (~4.6% GDP exposed profitably)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "martin_et_al_2014",
+      "title": "The Impact of a Carbon Tax on Manufacturing: Evidence from Microdata",
+      "authors": "Ralf Martin, Laure B. de Preux, Ulrich J. Wagner",
+      "year": 2014,
+      "venue": "Journal of Public Economics",
+      "domain": "Economics",
+      "doi": "10.1016/j.jpubeco.2014.04.016",
+      "abstract": "Evaluates the UK Climate Change Levy using plant-level longitudinal microdata and instrumental variables based on eligibility for negotiated tax discounts.",
+      "methods": [
+        {"id": "method_iv", "name": "Instrumental Variables (IV)", "category": "Quasi-Experimental"}
+      ],
+      "datasets": [
+        {"id": "ds_uk_ard", "name": "UK Annual Respondents Database (ARD)", "coverage": "UK manufacturing plants", "period": "1999-2004"}
+      ],
+      "cites": [],
+      "claims": [
+        {
+          "id": "claim_mdw14_carbon",
+          "statement": "The UK carbon tax reduced manufacturing energy intensity by 18% and electricity use by 22.6% without statistically significant losses in employment or revenue.",
+          "polarity": "positive",
+          "effect_direction": "emissions_down_no_job_loss",
+          "confidence": 0.87,
+          "topics": [
+            {"id": "topic_carbon", "name": "Carbon Pricing", "subfield": "Environmental Economics"},
+            {"id": "topic_employment", "name": "Labor Employment", "subfield": "Labor Economics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_mdw14_1",
+              "quote": "The Climate Change Levy had a strong negative impact on energy intensity and electricity use, while we find no statistically significant impacts on employment, gross output, or plant exit.",
+              "page": 12,
+              "section": "Main Empirical Estimates",
+              "metric_summary": "-18.1% energy intensity; -22.6% electricity use; employment effect null"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klenert_et_al_2018",
+      "title": "Making Carbon Pricing Work for Citizens",
+      "authors": "David Klenert, Linus Mattauch, Emmanuel Combet, Ottmar Edenhofer, Cameron Hepburn",
+      "year": 2018,
+      "venue": "Nature Climate Change",
+      "domain": "Economics",
+      "doi": "10.1038/s41558-018-0201-2",
+      "abstract": "Synthesizes political economy and distributional incidence evidence on how revenue recycling designs affect equity and public acceptance of carbon pricing.",
+      "methods": [
+        {"id": "method_incidence", "name": "Distributional Incidence & Policy Analysis", "category": "Policy & Welfare Analysis"}
+      ],
+      "datasets": [
+        {"id": "ds_cross_carbon", "name": "Cross-Country Carbon Pricing Implementations", "coverage": "BC, Switzerland, EU ETS, Sweden", "period": "1991-2017"}
+      ],
+      "cites": ["martin_et_al_2014"],
+      "claims": [
+        {
+          "id": "claim_kl18_rebate",
+          "statement": "Recycling carbon tax revenues as equal per-capita dividends makes carbon pricing progressive and substantially increases political acceptability.",
+          "polarity": "positive",
+          "effect_direction": "progressive_recycling",
+          "confidence": 0.85,
+          "topics": [
+            {"id": "topic_carbon", "name": "Carbon Pricing", "subfield": "Environmental Economics"},
+            {"id": "topic_inflation", "name": "Prices & Inflation", "subfield": "Macroeconomics"}
+          ],
+          "evidences": [
+            {
+              "id": "ev_kl18_1",
+              "quote": "Uniform lump-sum revenue recycling (carbon dividends) typically leaves lower-income households net better off and bridges political economy barriers to higher carbon prices.",
+              "page": 671,
+              "section": "Revenue Recycling & Equity",
+              "metric_summary": "Bottom 40% households net positive under uniform lump-sum rebate"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "claim_relations": [
+    {
+      "source": "claim_nw00_emp",
+      "target": "claim_ck94_emp",
+      "type": "CONTRADICTS",
+      "reason": "Payroll records from NJ/PA chains show -4.0% relative employment decline versus +2.76 FTE gain in telephone survey data.",
+      "methodological_diff": "Same DiD framework, but administrative payroll hours vs self-reported telephone survey counts across differing restaurant sub-samples."
+    },
+    {
+      "source": "claim_cdlz19_emp",
+      "target": "claim_ck94_emp",
+      "type": "SUPPORTS",
+      "reason": "Large-scale US event study across 138 minimum wage changes confirms negligible aggregate low-wage disemployment.",
+      "methodological_diff": "Multi-state Event Study & Bunching Estimator (1979-2016) generalizes single-state DiD."
+    },
+    {
+      "source": "claim_cdlz19_emp",
+      "target": "claim_nw00_emp",
+      "type": "CONTRADICTS",
+      "reason": "Full wage-distribution bunching analysis across 138 state hikes finds near-zero disemployment, contrasting with the -4% NJ payroll estimate.",
+      "methodological_diff": "Broad CPS distribution estimator vs narrow 235-store fast-food payroll sample."
+    },
+    {
+      "source": "claim_hl19_passthrough",
+      "target": "claim_ck94_emp",
+      "type": "SUPPORTS",
+      "reason": "Confirms small disemployment and demonstrates price pass-through as the primary adjustment channel.",
+      "methodological_diff": "Firm-level administrative panel on a 60% national hike vs local fast-food survey."
+    },
+    {
+      "source": "claim_nz23_prod",
+      "target": "claim_blr25_prod",
+      "type": "SUPPORTS",
+      "reason": "Controlled writing RCT replicates both large average productivity gains and stronger uplift for lower-baseline performers.",
+      "methodological_diff": "Laboratory RCT (453 writers) vs field Staggered DiD (5,172 support agents)."
+    },
+    {
+      "source": "claim_da23_frontier",
+      "target": "claim_nz23_prod",
+      "type": "CONTRADICTS",
+      "reason": "Shows AI productivity gains reverse into -19 pp accuracy penalties when tasks fall outside the model's jagged capability frontier.",
+      "methodological_diff": "Tests both inside-frontier and outside-frontier tasks, whereas prior RCT focused on inside-frontier writing tasks."
+    },
+    {
+      "source": "claim_ac25_macro",
+      "target": "claim_blr25_prod",
+      "type": "CONTRADICTS",
+      "reason": "Argues micro-level 15%-40% task speedups do not scale linearly to macro GDP because only ~4.6% of tasks are profitably automatable within 10 years.",
+      "methodological_diff": "Economy-wide structural task calibration vs partial-equilibrium firm-level micro evaluation."
+    },
+    {
+      "source": "claim_kl18_rebate",
+      "target": "claim_mdw14_carbon",
+      "type": "SUPPORTS",
+      "reason": "Shows household dividend recycling pairs with industrial carbon taxes to preserve equity without harming aggregate employment.",
+      "methodological_diff": "Cross-country welfare & incidence synthesis complementing plant-level IV causal estimate."
+    }
+  ]
+}

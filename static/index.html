@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriGraph — Evidence-First Research Intelligence on Relate</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="6" cy="6" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/>
+          <path d="M8.5 7.5 15.5 7.2M7.5 8.6 10.8 15.4M16.6 9.7 13.2 15.4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          VeriGraph
+          <span class="badge-relate">
+            <span class="pulse-dot"></span>
+            Relate by Neo4j · Single-File .rl
+          </span>
+        </div>
+        <div class="brand-sub">Evidence-First Multidisciplinary Research Intelligence &amp; Contradiction Graph</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div id="telemetry-pill" class="telemetry-pill">Connecting to Relate store...</div>
+      <button id="btn-byok" class="btn btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px;">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <span id="byok-status">Zero-Key Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="kpi-strip" id="kpi-strip">
+    <div class="kpi-card">
+      <span class="kpi-label">Papers Indexed</span>
+      <span class="kpi-value" id="kpi-papers">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Verified Claims</span>
+      <span class="kpi-value" id="kpi-claims">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Page-Level Quotes</span>
+      <span class="kpi-value" id="kpi-evidence">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Contradiction Links</span>
+      <span class="kpi-value kpi-red" id="kpi-contradictions">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Methods &amp; Datasets</span>
+      <span class="kpi-value" id="kpi-methods">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Relate Logical RAM</span>
+      <span class="kpi-value kpi-green" id="kpi-ram">—</span>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="explorer">Knowledge Graph</button>
+    <button class="tab" data-tab="ask">Evidence-First GraphRAG</button>
+    <button class="tab" data-tab="gaps">Contradictions &amp; Gaps</button>
+    <button class="tab" data-tab="library">Papers &amp; Ingest</button>
+    <button class="tab" data-tab="cypher">Relate Cypher Lab</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1: KNOWLEDGE GRAPH EXPLORER -->
+    <section id="tab-explorer" class="tab-panel active">
+      <div class="explorer-grid">
+        <aside class="panel sidebar">
+          <h3>Topic Filter</h3>
+          <div id="topic-filters" class="topic-list"></div>
+
+          <h3>Node Type Filter</h3>
+          <div id="label-filters" class="label-chips">
+            <button class="label-chip active" data-label="ALL">All</button>
+            <button class="label-chip" data-label="Paper"><span class="dot paper"></span>Paper</button>
+            <button class="label-chip" data-label="Claim"><span class="dot claim"></span>Claim</button>
+            <button class="label-chip" data-label="Evidence"><span class="dot evidence"></span>Evidence</button>
+            <button class="label-chip" data-label="Method"><span class="dot method"></span>Method</button>
+            <button class="label-chip" data-label="Dataset"><span class="dot dataset"></span>Dataset</button>
+            <button class="label-chip" data-label="Topic"><span class="dot topic"></span>Topic</button>
+          </div>
+
+          <h3>Relationship Legend</h3>
+          <div class="legend edges">
+            <div><span class="line supports"></span> SUPPORTS</div>
+            <div><span class="line contradicts"></span> CONTRADICTS</div>
+            <div><span class="line normal"></span> STATES / USES / EVIDENCED_BY</div>
+          </div>
+
+          <div class="hint-box">
+            <strong>Controls:</strong> Drag nodes, scroll to zoom, drag background to pan, click any node to isolate its neighborhood and inspect verified evidence.
+          </div>
+        </aside>
+
+        <div class="panel canvas-wrap">
+          <div class="canvas-toolbar">
+            <input id="graph-search" type="text" placeholder="Search &amp; focus node (e.g. Card, DiD, Minimum Wage, RCT, Carbon)..." />
+            <button id="btn-zoom-in" class="btn btn-small" title="Zoom In">+</button>
+            <button id="btn-zoom-out" class="btn btn-small" title="Zoom Out">−</button>
+            <button id="btn-fit-graph" class="btn btn-small">Fit</button>
+            <button id="btn-reset-zoom" class="btn btn-small">Clear Focus</button>
+          </div>
+          <canvas id="graph-canvas"></canvas>
+          <div id="graph-tooltip" class="tooltip hidden"></div>
+        </div>
+
+        <aside class="panel inspector">
+          <h3>Node Provenance Inspector</h3>
+          <div id="inspector-body" class="inspector-body">
+            <div class="empty-state">
+              <p class="muted">Select any node in the Relate graph to inspect its metadata, page-level verbatim quotes, methodology, and connected claims.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVIDENCE-FIRST GRAPHRAG -->
+    <section id="tab-ask" class="tab-panel">
+      <div class="ask-layout">
+        <div class="panel ask-main">
+          <div class="section-header">
+            <div>
+              <h2>Evidence-First GraphRAG Assistant</h2>
+              <p class="muted">Hybrid Relate <code>vector.similarity.cosine()</code> + multi-hop Cypher traversal. Every claim links to its Paper, Method, Dataset, Page, and Quote.</p>
+            </div>
+          </div>
+
+          <div class="sample-prompts">
+            <button class="chip sample-q" data-q="Does raising the minimum wage reduce employment, and why do studies disagree?">Minimum Wage Contradictions</button>
+            <button class="chip sample-q" data-q="How does generative AI affect worker productivity versus aggregate macroeconomic growth?">Generative AI: Micro vs Macro</button>
+            <button class="chip sample-q" data-q="What is the impact of carbon pricing on manufacturing emissions, jobs, and household equity?">Carbon Pricing &amp; Equity</button>
+          </div>
+
+          <div class="ask-form">
+            <textarea id="ask-input" rows="2" placeholder="Ask a research question across the Economics knowledge graph..."></textarea>
+            <button id="btn-ask" class="btn btn-primary">Query Relate Graph</button>
+          </div>
+
+          <div id="ask-result" class="ask-result hidden">
+            <div class="verif-bar" id="ask-verif-bar"></div>
+            <div class="answer-box markdown-body" id="ask-answer"></div>
+            <h3>Verified Citation &amp; Evidence Cards</h3>
+            <div id="ask-citations" class="citation-cards"></div>
+          </div>
+        </div>
+
+        <aside class="panel ask-side">
+          <h3>Retrieved Relate Subgraph</h3>
+          <p class="muted small">Exact nodes and contradiction/support paths traversed by Relate for this query.</p>
+          <canvas id="subgraph-canvas"></canvas>
+          <div id="ask-contradictions" class="contradiction-alerts"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTRADICTIONS & RESEARCH GAPS -->
+    <section id="tab-gaps" class="tab-panel">
+      <div class="gaps-layout">
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Methodological Contradiction Matrix</h2>
+              <p class="muted">Discovered via <code>MATCH (c1)-[:CONTRADICTS]-&gt;(c2)</code> across papers, empirical methods, and datasets.</p>
+            </div>
+            <button id="btn-refresh-gaps" class="btn btn-small">Refresh Analytics</button>
+          </div>
+          <div id="contradictions-list" class="card-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Topic × Method Coverage Matrix</h2>
+          <p class="muted">Live Cypher cross-tabulation showing well-studied intersections versus zero-coverage gaps.</p>
+          <div id="coverage-matrix" class="table-wrap"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Untested Topic × Method Gaps</h2>
+            <p class="muted">Pure Cypher query finding Topic + Method combinations with zero papers in <code>data/research_graph.rl</code>.</p>
+            <div id="untested-gaps-table" class="table-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Fragile / Unreplicated Claims</h2>
+            <p class="muted">Claims lacking independent <code>[:SUPPORTS]</code> replication or facing active contradictions.</p>
+            <div id="fragile-claims-list" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PAPER LIBRARY & INGEST -->
+    <section id="tab-library" class="tab-panel">
+      <div class="library-layout">
+        <div class="panel ingest-panel">
+          <h2>Ingest New Paper into Relate (<code>.rl</code>)</h2>
+          <p class="muted">Upload a PDF/TXT paper or paste research text. Uses BYOK LLM if configured, or deterministic local extraction without any API key.</p>
+          <form id="ingest-form" class="ingest-form">
+            <label>PDF or Text File (optional)
+              <input type="file" id="ingest-file" accept=".pdf,.txt,.md" />
+            </label>
+            <label>Title (optional if in text/PDF)
+              <input type="text" id="ingest-title" placeholder="e.g. AI Agents and Wage Polarization" />
+            </label>
+            <div class="row-2">
+              <label>Authors
+                <input type="text" id="ingest-authors" placeholder="e.g. Jane Doe, John Smith" />
+              </label>
+              <label>Year
+                <input type="number" id="ingest-year" placeholder="2026" />
+              </label>
+            </div>
+            <label>Or Paste Paper Abstract / Findings Text
+              <textarea id="ingest-text" rows="5" placeholder="Paste empirical findings, methodology (e.g. Difference-in-Differences, RCT), and dataset details..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="btn-ingest">Extract &amp; Commit to Relate</button>
+          </form>
+          <div id="ingest-status" class="ingest-status hidden"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-header">
+            <h2>Research Library (<span id="paper-count">0</span> Papers)</h2>
+            <span class="muted small">Click any paper to inspect full claim-to-quote provenance</span>
+          </div>
+          <div id="papers-list" class="papers-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CYPHER LAB -->
+    <section id="tab-cypher" class="tab-panel">
+      <div class="cypher-layout">
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Relate Cypher Lab</h2>
+              <p class="muted">Run live openCypher queries directly against <code>data/research_graph.rl</code> with Relate's native <code>classify()</code> safety guard &amp; phase timing.</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="cypher-readonly" checked />
+              Read-Only Guard (<code>conn.classify</code>)
+            </label>
+          </div>
+          <div id="cypher-presets" class="sample-prompts"></div>
+          <textarea id="cypher-input" rows="5">MATCH (p:Paper)-[:STATES]->(c:Claim)-[:TESTS_TOPIC]->(t:Topic)
+OPTIONAL MATCH (p)-[:USES_METHOD]->(m:Method)
+RETURN p.title AS paper, p.year AS year, t.name AS topic, m.name AS method, c.statement AS claim
+LIMIT 15</textarea>
+          <div class="cypher-actions">
+            <button id="btn-run-cypher" class="btn btn-primary">Execute Cypher</button>
+            <span id="cypher-timing" class="muted small"></span>
+          </div>
+          <div id="cypher-error" class="error-banner hidden"></div>
+          <div id="cypher-results" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAPER DETAIL MODAL -->
+  <div id="paper-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="section-header">
+        <h3 id="paper-modal-title">Paper Provenance</h3>
+        <button id="btn-close-paper" class="btn btn-small">✕</button>
+      </div>
+      <div id="paper-modal-body" class="paper-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- BYOK MODAL -->
+  <div id="byok-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="section-header">
+        <h3>Bring Your Own Key (BYOK)</h3>
+        <button id="btn-close-byok" class="btn btn-small">✕</button>
+      </div>
+      <p class="muted small">
+        VeriGraph works out-of-the-box with <strong>zero API keys</strong> using Relate's pre-built Economics graph and local vector + Cypher synthesis.
+        Optionally supply your own Gemini or OpenAI key (stored only in this browser tab's <code>sessionStorage</code>) for LLM synthesis &amp; PDF extraction.
+      </p>
+      <label>Provider
+        <select id="byok-provider">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI</option>
+        </select>
+      </label>
+      <label>Model (optional)
+        <input id="byok-model" type="text" placeholder="gemini-2.5-flash or gpt-4o-mini" />
+      </label>
+      <label>API Key
+        <input id="byok-key" type="password" placeholder="Paste your API key (never committed to repo)" />
+      </label>
+      <div class="modal-actions">
+        <button id="btn-clear-byok" class="btn btn-secondary">Use Zero-Key Mode</button>
+        <button id="btn-save-byok" class="btn btn-primary">Save for Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
