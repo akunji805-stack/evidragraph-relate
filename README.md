@@ -37,8 +37,8 @@ Researchers, economists, and policy analysts spend weeks manually cross-checking
 
 ### 1. Clone and install
 ```bash
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/akunji805-stack/verigraph-relate.git
+cd verigraph-relate
 python -m venv .venv
 ```
 
