@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import os
 import shutil
+import traceback
 from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -30,25 +32,37 @@ from src.seed_data import build_seed_database
 def _ensure_db(app_instance: FastAPI) -> RelateManager:
     """Lazily initialize the RelateManager (supporting both local disk and Vercel /tmp)."""
     if not hasattr(app_instance.state, "db") or app_instance.state.db is None:
-        if not DEFAULT_DB_PATH.exists():
-            if BUNDLED_DB_PATH.exists() and DEFAULT_DB_PATH != BUNDLED_DB_PATH:
-                DEFAULT_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(BUNDLED_DB_PATH, DEFAULT_DB_PATH)
-            else:
-                build_seed_database(DEFAULT_DB_PATH, reset=False)
-        mgr = RelateManager(DEFAULT_DB_PATH)
-        mgr.ensure_schema()
+        target_path = DEFAULT_DB_PATH
+        try:
+            if not target_path.exists():
+                if BUNDLED_DB_PATH.exists() and target_path != BUNDLED_DB_PATH:
+                    target_path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(BUNDLED_DB_PATH, target_path)
+                    os.chmod(target_path, 0o666)
+                else:
+                    build_seed_database(target_path, reset=False)
+            mgr = RelateManager(target_path)
+            mgr.ensure_schema()
+        except Exception:
+            # Ultimate serverless fallback if filesystem path is unavailable
+            mgr = RelateManager(":memory:")
+            mgr.ensure_schema()
         app_instance.state.db = mgr
     return app_instance.state.db
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    mgr = _ensure_db(app)
+    try:
+        mgr = _ensure_db(app)
+    except Exception:
+        app.state.startup_error = traceback.format_exc()
+        mgr = None
     try:
         yield
     finally:
-        mgr.close()
+        if mgr is not None:
+            mgr.close()
         app.state.db = None
 
 
@@ -81,7 +95,23 @@ class AskRequest(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(str(STATIC_DIR / "index.html"))
+    index_path = STATIC_DIR / "index.html"
+    if index_path.exists():
+        return HTMLResponse(index_path.read_text(encoding="utf-8"))
+    return FileResponse(str(index_path))
+
+
+@app.get("/api/health")
+def api_health(request: Request):
+    return {
+        "status": "ok",
+        "vercel": os.getenv("VERCEL"),
+        "bundled_exists": BUNDLED_DB_PATH.exists(),
+        "default_db": str(DEFAULT_DB_PATH),
+        "default_exists": DEFAULT_DB_PATH.exists() if str(DEFAULT_DB_PATH) != ":memory:" else False,
+        "startup_error": getattr(request.app.state, "startup_error", None),
+        "stats": _mgr(request).stats(),
+    }
 
 
 @app.get("/api/stats")

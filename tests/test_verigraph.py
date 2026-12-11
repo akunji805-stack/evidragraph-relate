@@ -121,7 +121,8 @@ def test_fastapi_endpoints(tmp_path: Path) -> None:
     req = SimpleNamespace(app=app)
     try:
         home = index()
-        assert Path(home.path).exists()
+        assert home.status_code == 200
+        assert b"EvidraGraph" in home.body
 
         stats = api_stats(req)
         assert stats["nodes_by_label"]["Paper"] == 10
