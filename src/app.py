@@ -4,33 +4,48 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 import traceback
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Optional
 
+_ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.config import BUNDLED_DB_PATH, DEFAULT_DB_PATH, STATIC_DIR
-from src.db import RelateManager
-from src.graphrag import answer_question
-from src.ingest import ingest_paper
-from src.queries import (
-    get_contradictions,
-    get_full_graph,
-    get_paper_detail,
-    get_papers_catalog,
-    get_preset_cypher_queries,
-    get_research_gaps,
-    get_topics,
-)
-from src.seed_data import build_seed_database
+_IMPORT_ERROR: Optional[str] = None
+try:
+    from src.config import BUNDLED_DB_PATH, DEFAULT_DB_PATH, STATIC_DIR
+    from src.db import RelateManager
+    from src.graphrag import answer_question
+    from src.ingest import ingest_paper
+    from src.queries import (
+        get_contradictions,
+        get_full_graph,
+        get_paper_detail,
+        get_papers_catalog,
+        get_preset_cypher_queries,
+        get_research_gaps,
+        get_topics,
+    )
+    from src.seed_data import build_seed_database
+except Exception:
+    _IMPORT_ERROR = traceback.format_exc()
+    STATIC_DIR = _ROOT_DIR / "static"
+    BUNDLED_DB_PATH = _ROOT_DIR / "data" / "research_graph.rl"
+    DEFAULT_DB_PATH = Path("/tmp/research_graph.rl")
 
 
 def _ensure_db(app_instance: FastAPI) -> RelateManager:
     """Lazily initialize the RelateManager (supporting both local disk and Vercel /tmp)."""
+    if _IMPORT_ERROR:
+        raise RuntimeError(f"Startup import failed:\n{_IMPORT_ERROR}")
     if not hasattr(app_instance.state, "db") or app_instance.state.db is None:
         target_path = DEFAULT_DB_PATH
         try:
@@ -103,9 +118,20 @@ def index():
 
 @app.get("/api/health")
 def api_health(request: Request):
+    if _IMPORT_ERROR:
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "import_error",
+                "vercel": os.getenv("VERCEL"),
+                "python": sys.version,
+                "import_error": _IMPORT_ERROR,
+            },
+        )
     return {
         "status": "ok",
         "vercel": os.getenv("VERCEL"),
+        "python": sys.version,
         "bundled_exists": BUNDLED_DB_PATH.exists(),
         "default_db": str(DEFAULT_DB_PATH),
         "default_exists": DEFAULT_DB_PATH.exists() if str(DEFAULT_DB_PATH) != ":memory:" else False,
