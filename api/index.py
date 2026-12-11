@@ -10,10 +10,4 @@ if str(ROOT_DIR) not in sys.path:
 
 os.environ.setdefault("VERCEL", "1")
 
-from src.app import app as _fastapi_app  # noqa: E402
-
-
-async def app(scope, receive, send):
-    if scope["type"] == "http" and scope.get("path") in ("/api/index", "/api/index.py"):
-        scope = dict(scope, path="/", raw_path=b"/")
-    await _fastapi_app(scope, receive, send)
+from src.app import app  # noqa: E402, F401

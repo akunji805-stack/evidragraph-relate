@@ -1,5 +1,0 @@
-[project]
-name = "evidragraph"
-version = "1.0.0"
-description = "Evidence-first research intelligence and contradiction graph powered by Relate by Neo4j"
-requires-python = ">=3.10"
